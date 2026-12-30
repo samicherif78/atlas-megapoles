@@ -147,3 +147,4 @@ body.bleu,#rue,#coupe{background:var(--nuitf)}#rue,#coupe{color:#fff;color-schem
 @media(min-width:901px){#jh{top:auto;bottom:10px}#frontiere aside{gap:clamp(8px,1vw,16px)}#fface{gap:7px}#fface>div{padding-top:6px}}
 @media(max-width:900px){.zcorps,.fcorps,.jcorps{grid-template-rows:none}}
 @media(max-width:900px){#profil{overflow-x:clip}}
+@media(min-width:901px){html,body{touch-action:pan-x pan-y}}html.loupe,html.loupe *{touch-action:auto!important}

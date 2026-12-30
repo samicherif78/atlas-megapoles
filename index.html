@@ -6,7 +6,12 @@
 <script>
 /* la page se réduit d’elle-même pour tenir dans les écrans peu hauts */
 (() => { const f = () => { const z = innerWidth > 900 ? Math.max(.6, Math.min(1, Math.floor(Math.min(innerHeight / 740, innerWidth / 1240) * 1000) / 1000)) : 1, s = document.documentElement.style; self.ZOOM = z; s.zoom = z == 1 ? '' : z; s.setProperty('--vh', 100 / z + 'svh') }; addEventListener('resize', f); f();
-  self.cadre = e => { const b = e.getBoundingClientRect(), z = 'currentCSSZoom' in e ? self.ZOOM : 1; return new DOMRect(b.x / z, b.y / z, b.width / z, b.height / z) } })()
+  self.cadre = e => { const b = e.getBoundingClientRect(), z = 'currentCSSZoom' in e ? self.ZOOM : 1; return new DOMRect(b.x / z, b.y / z, b.width / z, b.height / z) } })();
+/* un pincement ne doit pas agrandir toute la page ; si elle l’est déjà, le geste inverse la ramène toujours */
+(() => { const v = self.visualViewport, H = document.documentElement, gros = () => v && v.scale > 1.01, large = () => innerWidth > 900;
+  addEventListener('wheel', e => { if (!e.ctrlKey) return; if (gros() && e.deltaY > 0) return e.stopImmediatePropagation(); if (large()) e.preventDefault() }, { capture: true, passive: false });
+  for (const t of ['gesturestart', 'gesturechange']) addEventListener(t, e => { if (large() && !gros()) e.preventDefault() }, { passive: false });
+  v?.addEventListener('resize', () => H.classList.toggle('loupe', gros())) })()
 </script><link rel="stylesheet" href="style.css"></head><body>
 <header id="tete">
  <a href="#accueil" class="marque">Leçon 2</a>
