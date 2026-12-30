@@ -49,10 +49,12 @@ Photo d'accueil (`img/accueil.jpg`) : Pudong, Shanghai, King of Hearts, Wikimedi
 
 Los Angeles : une enquête sur un récit, entre géographie et éducation aux médias.
 
-- `vitrine.js` : photo d’Echo Park à retoucher en direct, lecture du paysage, hors-champ
-- `prix.js` : prix, revenus et diplômes par quartier, en relief, de 2000 à 2026
-- `gentri.js` : compliments à vérifier, loyers et salaires, commerces, récits, gagnants et perdants, rédaction
-- `data/la.json` : Zillow Research (ZHVI), Census Bureau (recensement 2000, ACS, ZIP Code Business Patterns), contours du Los Angeles Times
-- Photos : User2004 (CC BY-SA 3.0, modifiée) et Adoramassey (CC BY-SA 4.0), Wikimedia Commons ; versions retouchées sous CC BY-SA 4.0
+- `vitrine.js` : deux photos (Skid Row, Echo Park) à retoucher en direct, lecture du paysage, hors-champ
+- `enquete.js` : chasse aux retouches, images de promoteurs à décoder, un immeuble en trois époques
+- `centre.js`, `data/centre.json` : le centre en 3D, année des bâtiments, avis d’expulsion et rachats (comté : LARIAC 2020 et cadastre ; Overture Maps ; service du logement de la ville)
+- `facade.js`, `data/marche.json` : une marche d’un kilomètre, de la 7e Rue à Skid Row, vues de rue de 2008 à 2025, fiches du cadastre, relevé de la classe
+- `avis.js`, `data/avis.json` : carte des prix (Zillow Research), avis d’expulsion, départs négociés, délits de 2023 (portail ouvert de la ville), lieux de vidéos de promotion
+- `gentri.js` : récits, gagnants et perdants, rédaction
+- Photos, Wikimedia Commons : Russ Allison Loar (CC BY-SA 4.0), User2004 (CC BY-SA 3.0), Adoramassey (CC BY-SA 4.0) ; versions modifiées sous CC BY-SA 4.0. Intérieur du café : The Wheelhouse Coffee, Unsplash, CC0
 
-Le compte, les commentaires, le compteur et les deux reportages « Même image, deux voix » sont inventés pour le cours et signalés comme tels.
+L’image de Skid Row rénovée, l’immeuble et ses habitants, le compte, les commentaires, le compteur et les deux reportages « Même image, deux voix » sont inventés pour le cours et signalés comme tels.
