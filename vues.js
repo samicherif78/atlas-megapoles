@@ -1,0 +1,5 @@
+/* Vues Google intégrées : au sol et depuis le satellite */
+const INTEGRE = /github\.io$|^localhost$|^127\./.test(location.hostname);
+const cadreVue = (src, lien) => titre => { if (!INTEGRE) { const a = document.createElement('a'); a.className = 'go'; a.target = '_blank'; a.rel = 'noopener'; a.href = lien; a.textContent = 'Ouvrir la vue'; return a } const f = document.createElement('iframe'); f.title = titre; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true; f.src = src; return f };
+export const rue = (id, la, lo, cap, pit = 4) => cadreVue(`https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1s${id}!2m2!1d${la}!2d${lo}!3f${cap}!4f${pit}!5f0.8`, `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&heading=${cap}&pitch=${pit}&fov=90`);
+export const ciel = (la, lo, d = 1200) => cadreVue(`https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d${d}!2d${lo}!3d${la}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1`, `https://www.google.com/maps/@${la},${lo},17z/data=!3m1!1e3`);

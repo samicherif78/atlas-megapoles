@@ -42,3 +42,5 @@ São Paulo, Mexico et Mumbai : cartes en relief des quartiers riches et pauvres,
 Sources : IBGE (recensement 2022) par l'IPEA, GeoSampa, CONAPO et INEGI (2020), Slum Rehabilitation Authority par DataMeet (CC BY-SA 2.5 India), Google Open Buildings Temporal (CC BY 4.0), Overture Maps et contributeurs d'OpenStreetMap, ESA WorldCover 2021, Banque mondiale, Nations unies.
 
 Photo d'accueil (`img/accueil.jpg`) : Pudong, Shanghai, King of Hearts, Wikimedia Commons, CC BY-SA 4.0, réduite et recadrée.
+
+« Derrière le mur » : Residencial Alphaville 1 et 2 (OpenStreetMap, Overture Maps), recensement 2022 de l'IBGE. « Lire le paysage » : vues Google intégrées, 16 lieux (`paysage.js`).
