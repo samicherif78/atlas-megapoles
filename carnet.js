@@ -41,7 +41,7 @@ function glisse() {
   f.onpointerdown = e => { const l = e.target.closest('li'); if (!l || e.button) return; d = { l, x: e.clientX, s: f.scrollLeft, id: l.dataset.id, on: 0 } };
   f.onpointermove = e => { if (!d) return; const dx = e.clientX - d.x + f.scrollLeft - d.s; if (!d.on) { if (Math.abs(e.clientX - d.x) < 7) return; d.on = 1; f.setPointerCapture(e.pointerId); d.l.classList.add('glisse'); d.pas = d.l.offsetWidth + 14; d.i = [...f.children].indexOf(d.l) }
     const b = f.getBoundingClientRect(); if (e.clientX > b.right - 60) f.scrollLeft += 12; if (e.clientX < b.left + 60) f.scrollLeft -= 12;
-    d.l.style.transform = `translateX(${dx}px)`; d.j = Math.max(0, Math.min(photos.length - 1, d.i + Math.round(dx / d.pas)));
+    d.l.style.transform = `translateX(${dx / ZOOM}px)`; d.j = Math.max(0, Math.min(photos.length - 1, d.i + Math.round(dx / d.pas)));
     [...f.children].forEach((l, k) => { if (l != d.l) l.style.transform = k > d.i && k <= d.j ? `translateX(${-d.pas}px)` : k < d.i && k >= d.j ? `translateX(${d.pas}px)` : '' }) };
   const fin = e => { if (!d) return; const q = d; d = null; if (q.on) { const s = f.scrollLeft; deplace(q.id, q.j); f.scrollLeft = s } else if (e.type == 'pointerup') { choix = q.id; const s = f.scrollLeft; dessine(); f.scrollLeft = s } };
   f.onpointerup = fin; f.onpointercancel = fin;

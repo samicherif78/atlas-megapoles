@@ -67,7 +67,7 @@ let pj3 = false, carte = null, mode = 'carte', chap = 0, ville = 'ny', an = 1900
 const NOMS = { ny: 'New York', lo: 'Londres' }, LIEUX = { ny: [{ n: 'Queensbridge', x: 2790, z: -1000 }, { n: 'Williamsburg', x: 1400, z: 3000 }, { n: 'Central Park', x: 700, z: -3700, h: 20 }], lo: [{ n: 'Poplar', x: 3500, z: -830 }, { n: 'Canary Wharf', x: 3380, z: 620 }, { n: 'Elephant and Castle', x: -2180, z: 1170 }, { n: 'La City', x: -1050, z: -1200, h: 330 }] };
 async function ouvreCarte() {
   if (!carte) { carte = new Carte($('scene'), $('noms')); carte.tour = tic; carte.touche = () => { touche = 1 };
-    carte.exclu = (X, Y, L) => [...document.querySelectorAll('#recit,#bas,#cle,#vt span')].some(e => { const r = e.getBoundingClientRect(), s = $('scene').getBoundingClientRect(); return X + L / 2 > r.left - s.left && X - L / 2 < r.right - s.left && Y + 4 > r.top - s.top && Y - 36 < r.bottom - s.top }) }
+    carte.exclu = (X, Y, L) => [...document.querySelectorAll('#recit,#bas,#cle,#vt span')].some(e => { const r = cadre(e), s = cadre($('scene')); return X + L / 2 > r.left - s.left && X - L / 2 < r.right - s.left && Y + 4 > r.top - s.top && Y - 36 < r.bottom - s.top }) }
 }
 const POIDS = { ny: 1.93e6, lo: 1.72e6 };
 async function assure(l, zones) {
@@ -199,8 +199,8 @@ $('rlieu').onclick = e => { const b = e.target.closest('button'); if (b) { rl = 
 $('rtour').onclick = e => { const d = e.target.dataset.d; if (d) { rcap = +d ? rcap + +d : 0; if (!+d) rpit = 0; rue() } };
 // une seule prise pour les deux images : elles bougent toujours ensemble
 { const p = $('rprise'); let d = null; const im = (x, y) => document.querySelectorAll('.rvue iframe').forEach(f => f.style.transform = x || y ? `translate(${x}px,${y}px)` : '');
-  p.onpointerdown = e => { d = [e.clientX, e.clientY]; p.setPointerCapture(e.pointerId) }; p.onpointermove = e => { if (d) im(e.clientX - d[0], e.clientY - d[1]) };
-  p.onpointercancel = () => { d = null; im(0, 0) }; p.onpointerup = e => { if (!d) return; const x = e.clientX - d[0], y = e.clientY - d[1]; d = null; if (Math.hypot(x, y) < 6) return im(0, 0); const k = 100 / $('rv1').clientWidth; rcap -= x * k; rpit = Math.min(60, Math.max(-30, rpit + y * k)); rue() } }
+  p.onpointerdown = e => { d = [e.clientX, e.clientY]; p.setPointerCapture(e.pointerId) }; p.onpointermove = e => { if (d) im((e.clientX - d[0]) / ZOOM, (e.clientY - d[1]) / ZOOM) };
+  p.onpointercancel = () => { d = null; im(0, 0) }; p.onpointerup = e => { if (!d) return; const x = (e.clientX - d[0]) / ZOOM, y = (e.clientY - d[1]) / ZOOM; d = null; if (Math.hypot(x, y) < 6) return im(0, 0); const k = 100 / $('rv1').clientWidth; rcap -= x * k; rpit = Math.min(60, Math.max(-30, rpit + y * k)); rue() } }
 let ciel = null; $('rciel').onclick = () => { ciel = LR == LIEUXR ? LIEUXR[rl] : null };
 
 /* ---------- traverser la ville : une coupe ---------- */
@@ -285,8 +285,8 @@ function contexte() {
   if (['carte', 'relief', 'lumiere'].includes(r) && carte) {
     const R = RECITS[r][chap], m = r == 'carte' ? { t: v + (pj3 ? ', tours en projet' : ', les tours'), date: pj3 ? 'Demain' : String(Math.floor(an + .001)) } : r == 'relief' ? { t: `${v}, ${{ l: 'loyers', m: 'habitants modestes', r: 'revenus' }[ik]}`, date: String(carte.villes[ville].z.dates[ik][Math.round(rang)]) } : { t: `${R.t}, ${SAISONS[sai][0]}, ${$('hv').textContent}`, date: ici.ans.join(' et ') };
     return { ...m, canvas: () => { const g3 = carte.photo(), k = g3.width / carte.w, c = document.createElement('canvas'); c.width = g3.width; c.height = g3.height; const g = c.getContext('2d'), fond = (l, a) => { const d = g.createLinearGradient(0, 0, 0, c.height); l.forEach(([p, q]) => d.addColorStop(p, q)); g.globalAlpha = a; g.fillStyle = d; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 1 };
-      fond([[0, '#7fb6ec'], [.46, '#dcebfa']], 1); if (!carte.pd) fond([[0, '#0b1630'], [.26, '#22396a'], [.44, '#5a7cae'], [.62, '#1f3155']], carte.nuit); g.drawImage(g3, 0, 0); g.scale(k, k); const s = $('scene').getBoundingClientRect(); g.textBaseline = 'middle';
-      for (const e of document.querySelectorAll('.nom:not([hidden])>i')) { const b = e.getBoundingClientRect(), y = getComputedStyle(e); g.fillStyle = y.backgroundColor; g.beginPath(); g.roundRect(b.left - s.left, b.top - s.top, b.width, b.height, 4); g.fill(); g.fillStyle = y.color; g.font = `700 ${y.fontSize} "Red Hat Text",sans-serif`; g.textAlign = 'center'; g.fillText(e.textContent, b.left - s.left + b.width / 2, b.top - s.top + b.height / 2 + 1) }
+      fond([[0, '#7fb6ec'], [.46, '#dcebfa']], 1); if (!carte.pd) fond([[0, '#0b1630'], [.26, '#22396a'], [.44, '#5a7cae'], [.62, '#1f3155']], carte.nuit); g.drawImage(g3, 0, 0); g.scale(k, k); const s = cadre($('scene')); g.textBaseline = 'middle';
+      for (const e of document.querySelectorAll('.nom:not([hidden])>i')) { const b = cadre(e), y = getComputedStyle(e); g.fillStyle = y.backgroundColor; g.beginPath(); g.roundRect(b.left - s.left, b.top - s.top, b.width, b.height, 4); g.fill(); g.fillStyle = y.color; g.font = `700 ${y.fontSize} "Red Hat Text",sans-serif`; g.textAlign = 'center'; g.fillText(e.textContent, b.left - s.left + b.width / 2, b.top - s.top + b.height / 2 + 1) }
       [...$('vt').children].forEach((b, i, l) => { const x = (i + 1) * carte.w / l.length - 22, t = r == 'lumiere' ? ici.ans[i] : b.firstChild.textContent; g.textAlign = 'right'; g.font = '900 44px "Red Hat Display",sans-serif'; g.lineWidth = 8; g.lineJoin = 'round'; g.strokeStyle = '#101d38'; g.strokeText(t, x, 40); g.fillStyle = '#fff'; g.fillText(t, x, 40); const e = b.querySelector('em,span'); if (e) { g.font = '700 21px "Red Hat Text",sans-serif'; g.lineWidth = 6; const q = e.innerText.split('\n'); q.forEach((q, n) => { g.strokeText(q, x, 78 + n * 27); g.fillText(q, x, 78 + n * 27) }) } });
       return c } } }
   if (r == 'coupe') return { t: TRAJETS[ct].b, date: $('cdate').querySelector('[aria-pressed=true]')?.textContent || '', canvas: () => { dcoupe(); return $('cc') } };
