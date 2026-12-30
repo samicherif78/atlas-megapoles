@@ -30,3 +30,15 @@ Shanghai et Los Angeles : étalement de 1985 à 2015, migrations de la Chine rur
 - `img/alt_*.png`, `img/calt_*.png` : altitude ; `img/villes.png` : seize villes ; `img/ciel/` : images satellite
 
 Sources : World Settlement Footprint Evolution (DLR), ESA WorldCover 2021, Terrain Tiles (AWS), Landsat 5 et 8 (USGS et NASA), World Urbanization Prospects 2025 (Nations unies), recensements chinois, enquête ACS 2019-2023 (Census Bureau), Overture Maps et contributeurs d’OpenStreetMap, Natural Earth. Détail et limites dans la page « Pour le professeur ».
+
+## Partie « Se fracturer »
+
+São Paulo, Mexico et Mumbai : cartes en relief des quartiers riches et pauvres, maquettes de la frontière entre deux quartiers, vues de rue des deux côtés, une journée de deux personnages inventés, jeu de décision, bidonvilles dans le monde.
+
+- `fracture.js` : pages, journée, jeu, monde ; `coupees.js` : trois cartes ; `frontiere.js` : trois maquettes ; `orbite.js` : caméra commune
+- `img/frac_*.png` : rouge = catégorie du quartier, vert = milieu, bleu = ombrage ; `img/falt_*.png` : altitude
+- `data/front_*.json` : bâtiments, rues, piscines, sol et limite, sur deux kilomètres de côté
+
+Sources : IBGE (recensement 2022) par l'IPEA, GeoSampa, CONAPO et INEGI (2020), Slum Rehabilitation Authority par DataMeet (CC BY-SA 2.5 India), Google Open Buildings Temporal (CC BY 4.0), Overture Maps et contributeurs d'OpenStreetMap, ESA WorldCover 2021, Banque mondiale, Nations unies.
+
+Photo d'accueil (`img/accueil.jpg`) : Pudong, Shanghai, King of Hearts, Wikimedia Commons, CC BY-SA 4.0, réduite et recadrée.
