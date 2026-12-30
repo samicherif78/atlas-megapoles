@@ -204,7 +204,7 @@ export class Carte {
       const V = this.villes[c], w = haut ? this.w : this.w / n, h = haut ? this.h / n : this.h, x = haut ? 0 : j * w, y = haut ? (n - 1 - j) * h : 0;
       C.aspect = w / h; C.fov = n == 2 && !haut ? 40 : 34; C.updateProjectionMatrix(); C.updateMatrixWorld();
       const u = V.u; u.uNuit.value = q; u.uInd.value = V.z ? (this.ind || 0) : 0; if (!u.uTex.value) u.uTex.value = VIDE; u.uMode.value = this.mode; u.uSocial.value = this.soc ? 1 : 0; mix('bati', u.uBat.value); for (const k of ['sol', 'eau', 'parc']) mix(k, V.m[k].color);
-      V.proj.visible = !!this.pjv; for (const m of V.mp) m.color.set('#3a74b8').lerp(new T.Color('#ffffff'), q); V.mp[2].color.set('#101d38').lerp(new T.Color('#ffffff'), q); mix('ciel', V.s.fog.color); V.s.fog.near = v.d + 2000; V.s.fog.far = v.d + 13000; V.amb.intensity = 1.75 - q * .25; V.sol.color.set('#fff3df'); V.sol.intensity = 1.9 * (1 - q) + .16 * q;
+      if (V.proj) { V.proj.visible = !!this.pjv; for (const m of V.mp) m.color.set('#3a74b8').lerp(new T.Color('#ffffff'), q); V.mp[2].color.set('#101d38').lerp(new T.Color('#ffffff'), q); } mix('ciel', V.s.fog.color); V.s.fog.near = v.d + 2000; V.s.fog.far = v.d + 13000; V.amb.intensity = 1.75 - q * .25; V.sol.color.set('#fff3df'); V.sol.intensity = 1.9 * (1 - q) + .16 * q;
       this.r.setViewport(x, y, w, h); this.r.setScissor(x, y, w - (n == 2 && !haut && !j ? 3 : 0), h); if (this.maj) this.r.shadowMap.needsUpdate = true; this.r.render(V.s, C);
       this.place(V, x, haut ? j * h : 0, w, h);
     }); this.maj = false;

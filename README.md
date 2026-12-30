@@ -44,3 +44,15 @@ Sources : IBGE (recensement 2022) par l'IPEA, GeoSampa, CONAPO et INEGI (2020), 
 Photo d'accueil (`img/accueil.jpg`) : Pudong, Shanghai, King of Hearts, Wikimedia Commons, CC BY-SA 4.0, réduite et recadrée.
 
 « Derrière le mur » : Residencial Alphaville 1 et 2 (OpenStreetMap, Overture Maps), recensement 2022 de l'IBGE. « Lire le paysage » : vues Google intégrées, 16 lieux (`paysage.js`).
+
+## Partie « Se gentrifier »
+
+Los Angeles : une enquête sur un récit, entre géographie et éducation aux médias.
+
+- `vitrine.js` : photo d’Echo Park à retoucher en direct, lecture du paysage, hors-champ
+- `prix.js` : prix, revenus et diplômes par quartier, en relief, de 2000 à 2026
+- `gentri.js` : compliments à vérifier, loyers et salaires, commerces, récits, gagnants et perdants, rédaction
+- `data/la.json` : Zillow Research (ZHVI), Census Bureau (recensement 2000, ACS, ZIP Code Business Patterns), contours du Los Angeles Times
+- Photos : User2004 (CC BY-SA 3.0, modifiée) et Adoramassey (CC BY-SA 4.0), Wikimedia Commons ; versions retouchées sous CC BY-SA 4.0
+
+Le compte, les commentaires, le compteur et les deux reportages « Même image, deux voix » sont inventés pour le cours et signalés comme tels.
