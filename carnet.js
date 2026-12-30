@@ -23,7 +23,7 @@ async function onglet(zone) {
 }
 async function capture() {
   const m = outils.contexte(); $('capt').disabled = true;
-  try { await ajoute(m.canvas ? await new Promise(r => m.canvas().toBlob(r, 'image/png')) : await onglet(m.zone), m) }
+  try { await ajoute(m.canvas ? await Promise.resolve(m.canvas()).then(c => new Promise(r => c.toBlob(r, 'image/png'))) : await onglet(m.zone), m) }
   catch (e) { console.warn('Capture', e.name, e.message); dit(e.name == 'NotAllowedError' && navigator.mediaDevices?.getDisplayMedia ? 'Pour photographier cette page, autorisez le partage de cet onglet. Sinon, faites une capture d’écran et collez-la ici avec Ctrl + V' : 'Faites une capture d’écran avec le clavier, puis collez-la ici avec Ctrl + V') }
   $('capt').disabled = false;
 }
@@ -55,7 +55,7 @@ function lance() { di = Math.max(0, photos.findIndex(p => p.id == choix)); $('di
 function ferme() { if (document.fullscreenElement == $('diapo')) document.exitFullscreen(); $('diapo').close() }
 async function exporte() {
   const l = await Promise.all(photos.map(async p => ({ t: p.t, d: p.date, n: p.note, i: await new Promise(r => { const f = new FileReader; f.onload = () => r(f.result); f.readAsDataURL(p.img) }) })));
-  const h = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Diaporama</title><style>body{margin:0;background:#08205a;color:#fff;font:500 20px/1.45 system-ui,sans-serif}section{min-height:100vh;box-sizing:border-box;padding:3vmin;display:grid;grid-template-columns:2.4fr 1fr;gap:3vmin;align-items:center;break-after:page}img{width:100%;max-height:90vh;object-fit:contain}b{display:block;font-size:2em;line-height:1.1;color:#ffd23f}h2{margin:.4em 0}p{white-space:pre-wrap}@media(max-width:800px){section{grid-template-columns:1fr}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>${l.map(p => `<section><img src="${p.i}" alt="${esc(p.t)}"><div><b>${esc(p.d)}</b><h2>${esc(p.t)}</h2><p>${esc(p.n)}</p></div></section>`).join('')}</html>`;
+  const h = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Diaporama</title><style>body{margin:0;background:#101d38;color:#fff;font:500 20px/1.45 system-ui,sans-serif}section{min-height:100vh;box-sizing:border-box;padding:3vmin;display:grid;grid-template-columns:2.4fr 1fr;gap:3vmin;align-items:center;break-after:page}img{width:100%;max-height:90vh;object-fit:contain}b{display:block;font-size:2em;line-height:1.1;color:#ffd23f}h2{margin:.4em 0}p{white-space:pre-wrap}@media(max-width:800px){section{grid-template-columns:1fr}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>${l.map(p => `<section><img src="${p.i}" alt="${esc(p.t)}"><div><b>${esc(p.d)}</b><h2>${esc(p.t)}</h2><p>${esc(p.n)}</p></div></section>`).join('')}</html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h], { type: 'text/html' })); a.download = 'diaporama-megapoles.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000);
 }
 export async function carnet(o) {

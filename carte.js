@@ -7,7 +7,7 @@ const EPOQUES = [[1945, '#8b5fd6', 'Avant 1945'], [1979, '#ff7fc0', '1945 à 197
 export { EPOQUES };
 
 const JOUR = { ciel: '#dcebfa', sol: '#e6e4df', eau: '#74b3e0', parc: '#b3cba0', bati: '#fbfaf6' };
-const NUIT = { ciel: '#3f6cbc', sol: '#12306c', eau: '#071c4c', parc: '#144068', bati: '#5276bd' };
+const NUIT = { ciel: '#3f6cbc', sol: '#1f3155', eau: '#071c4c', parc: '#144068', bati: '#5276bd' };
 
 const lin = h => new T.Color(h);
 const uniforms = () => ({ uAn: { value: 1900 }, uNuit: { value: 0 }, uMode: { value: 0 }, uSeuil: { value: 100 }, uSocial: { value: 0 }, uInd: { value: 0 }, uTex: { value: null }, uBat: { value: lin(JOUR.bati) },
@@ -204,7 +204,7 @@ export class Carte {
       const V = this.villes[c], w = haut ? this.w : this.w / n, h = haut ? this.h / n : this.h, x = haut ? 0 : j * w, y = haut ? (n - 1 - j) * h : 0;
       C.aspect = w / h; C.fov = n == 2 && !haut ? 40 : 34; C.updateProjectionMatrix(); C.updateMatrixWorld();
       const u = V.u; u.uNuit.value = q; u.uInd.value = V.z ? (this.ind || 0) : 0; if (!u.uTex.value) u.uTex.value = VIDE; u.uMode.value = this.mode; u.uSocial.value = this.soc ? 1 : 0; mix('bati', u.uBat.value); for (const k of ['sol', 'eau', 'parc']) mix(k, V.m[k].color);
-      V.proj.visible = !!this.pjv; for (const m of V.mp) m.color.set('#1f5bff').lerp(new T.Color('#ffffff'), q); V.mp[2].color.set('#08205a').lerp(new T.Color('#ffffff'), q); mix('ciel', V.s.fog.color); V.s.fog.near = v.d + 2000; V.s.fog.far = v.d + 13000; V.amb.intensity = 1.75 - q * .25; V.sol.color.set('#fff3df'); V.sol.intensity = 1.9 * (1 - q) + .16 * q;
+      V.proj.visible = !!this.pjv; for (const m of V.mp) m.color.set('#3a74b8').lerp(new T.Color('#ffffff'), q); V.mp[2].color.set('#101d38').lerp(new T.Color('#ffffff'), q); mix('ciel', V.s.fog.color); V.s.fog.near = v.d + 2000; V.s.fog.far = v.d + 13000; V.amb.intensity = 1.75 - q * .25; V.sol.color.set('#fff3df'); V.sol.intensity = 1.9 * (1 - q) + .16 * q;
       this.r.setViewport(x, y, w, h); this.r.setScissor(x, y, w - (n == 2 && !haut && !j ? 3 : 0), h); if (this.maj) this.r.shadowMap.needsUpdate = true; this.r.render(V.s, C);
       this.place(V, x, haut ? j * h : 0, w, h);
     }); this.maj = false;

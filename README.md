@@ -22,6 +22,11 @@ NYC Open Data, Overture Maps et contributeurs d'OpenStreetMap, Census Bureau, ON
 
 ## Partie « S’étendre »
 
-Shanghai et Los Angeles : étalement de 1985 à 2015, images satellite avant et après, un kilomètre carré en 3D, trajet d’un conteneur, gagnants et perdants. Code : `etendre.js`. Données : `data/etendre.json`, `img/etal_*.png`, `img/ciel/`.
+Shanghai et Los Angeles : étalement de 1985 à 2015, migrations de la Chine rurale vers Shanghai, carte en relief, vues de rue du désert au lotissement, images satellite avant et après, un kilomètre carré en 3D, simulateur de distance, débat. Puis seize villes du monde, trois grandes cartes animées (Mumbai, delta des Perles, Le Caire) et une conclusion.
 
-Sources : World Settlement Footprint Evolution (DLR), Landsat 5 et 8 (USGS et NASA), World Urbanization Prospects 2025 (Nations unies), enquête ACS 2019-2023 (Census Bureau), Overture Maps et contributeurs d’OpenStreetMap, Natural Earth. Détail et limites dans la page « Pour le professeur ».
+- `etendre.js` : pages et navigation ; `migrations.js`, `maquette.js`, `km.js`, `debat.js`, `monde2.js`, `chocs.js` : une étape chacun ; `sols.js` : couches et couleurs communes
+- `data/etendre.json` : distances, km², migrations, seize villes
+- `img/sol_*.png`, `img/choc_*.png` : rouge = année de construction (année moins 1980 ; 250 = eau) ; pour `choc`, vert = milieu et bleu = ombrage ; pour `sol`, vert = autoroutes ou zones industrielles et bleu = milieu
+- `img/alt_*.png`, `img/calt_*.png` : altitude ; `img/villes.png` : seize villes ; `img/ciel/` : images satellite
+
+Sources : World Settlement Footprint Evolution (DLR), ESA WorldCover 2021, Terrain Tiles (AWS), Landsat 5 et 8 (USGS et NASA), World Urbanization Prospects 2025 (Nations unies), recensements chinois, enquête ACS 2019-2023 (Census Bureau), Overture Maps et contributeurs d’OpenStreetMap, Natural Earth. Détail et limites dans la page « Pour le professeur ».
