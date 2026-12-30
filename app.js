@@ -190,8 +190,8 @@ const LIEUXG = [
   { k: 'g-san', b: 'Sunset Boulevard', cap: 330, pit: 3, t: 'Echo Park. Retrouvez le restaurant de poisson « Pescado Mojado ». En quelle langue sont écrites les enseignes, avant et après ?' },
   { k: 'g-ech', b: 'Au carrefour', cap: 215, pit: 5, t: 'Echo Park. Une baraque à hamburgers devient une enseigne venue de Mexico. Une culture disparaît‑elle, ou devient‑elle une marque ?' },
   { k: 'g-sun', b: 'Le terrain vide', cap: 180, pit: 8, t: 'Echo Park. Un terrain nu, puis un immeuble. Los Angeles manque de logements : faut‑il se réjouir ? Que voudriez‑vous savoir sur les loyers ?' },
-  { k: 'g-av', b: 'La botánica', cap: 180, pit: 3, t: 'Highland Park. En 2007, une « botánica », boutique d’herbes et d’objets religieux, et un tatoueur. Que reste‑t‑il des couleurs ?' },
-  { k: 'g-bh', b: 'Boyle Heights', cap: 20, pit: 2, t: 'Des galeries d’art se sont installées dans ces entrepôts vers 2016. Le voit‑on depuis la rue ? Que rate‑t‑on en regardant seulement les façades ?' }];
+  { k: 'g-av', b: 'La botánica', cap: 212, pit: 3, t: 'Highland Park. En 2007, une « botánica », boutique d’herbes et d’objets religieux, et un tatoueur. Que reste‑t‑il des couleurs ?' },
+  { k: 'g-bh', b: 'Boyle Heights', cap: 20, pit: 2, t: 'Des galeries d’art se sont installées dans ces entrepôts dans les années 2010. Le voit‑on depuis la rue ? Que rate‑t‑on en regardant seulement les façades ?' }];
 let rl = 0, rd = 0, rcap = 0, LR = LIEUXR;
 const svRue = (q, cap, pit) => ({ src: `https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1s${q[2]}!2m2!1d${q[3]}!2d${q[4]}!3f${cap}!4f${pit}!5f0.8`, lien: `https://www.google.com/maps/@?api=1&map_action=pano&pano=${q[2]}&heading=${cap}&pitch=${pit}&fov=90` });
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
