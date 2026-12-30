@@ -20,7 +20,7 @@ Le site est fait de fichiers simples, sans installation. Il doit être servi par
 
 NYC Open Data, Overture Maps et contributeurs d'OpenStreetMap, Census Bureau, ONS, indices de privation anglais, listes de tours de Wikipédia en anglais, Google Street View et YouTube (contenus intégrés, non copiés). Le détail et les limites figurent dans la page « Pour le professeur ».
 
-## Partie « S’étendre »
+## Partie « S’étaler »
 
 Shanghai et Los Angeles : étalement de 1985 à 2015, migrations de la Chine rurale vers Shanghai, carte en relief, vues de rue du désert au lotissement, images satellite avant et après, un kilomètre carré en 3D, simulateur de distance, débat. Puis seize villes du monde, trois grandes cartes animées (Mumbai, delta des Perles, Le Caire) et une conclusion.
 
@@ -31,7 +31,7 @@ Shanghai et Los Angeles : étalement de 1985 à 2015, migrations de la Chine rur
 
 Sources : World Settlement Footprint Evolution (DLR), ESA WorldCover 2021, Terrain Tiles (AWS), Landsat 5 et 8 (USGS et NASA), World Urbanization Prospects 2025 (Nations unies), recensements chinois, enquête ACS 2019-2023 (Census Bureau), Overture Maps et contributeurs d’OpenStreetMap, Natural Earth. Détail et limites dans la page « Pour le professeur ».
 
-## Partie « Se fracturer »
+## Partie « Séparer »
 
 São Paulo, Mexico et Mumbai : cartes en relief des quartiers riches et pauvres, maquettes de la frontière entre deux quartiers, vues de rue des deux côtés, une journée de deux personnages inventés, jeu de décision, bidonvilles dans le monde.
 
@@ -45,7 +45,7 @@ Photo d'accueil (`img/accueil.jpg`) : Pudong, Shanghai, King of Hearts, Wikimedi
 
 « Derrière le mur » : Residencial Alphaville 1 et 2 (OpenStreetMap, Overture Maps), recensement 2022 de l'IBGE. « Lire le paysage » : vues Google intégrées, 16 lieux (`paysage.js`).
 
-## Partie « Se gentrifier »
+## Partie « Embellir »
 
 Los Angeles : une enquête sur un récit, entre géographie et éducation aux médias.
 
