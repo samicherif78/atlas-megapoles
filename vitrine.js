@@ -3,11 +3,11 @@ import { REDUIT } from './orbite.js';
 const $ = i => document.getElementById(i), nb = x => new Intl.NumberFormat('fr-FR').format(Math.round(x));
 const COM = [[8, 'Inès', 'Joli.'], [24, 'Tom', 'Waouh, c’est où ?'], [40, 'Lou voyage', 'Le plus beau quartier du monde !'], [56, 'Max', 'On dirait un film. Je veux y vivre !'], [72, 'Sam immobilier', 'Il me reste deux maisons à vendre ici. Écrivez‑moi vite.'], [88, 'Zoé', 'Tellement authentique. Et surtout, zéro problème !']];
 const PH = [{ /* Skid Row */
-  nom: 'Skid Row', alt: 'Des tentes sur le trottoir d’une rue de Skid Row, devant un entrepôt', tex: ['la_rue.jpg', 'la_rue_g.jpg', 'la_rue_m.png', 'la_rue_n.jpg'], secours: 'la_rue.jpg', cx: .56, cy: .5, uni: ['lum', 'ciel', 'coul', 'ren', 'gom'],
+  nom: 'Skid Row', alt: 'Des tentes sur le trottoir d’une rue de Skid Row, devant un entrepôt', tex: ['la_rue.jpg', 'la_rue_g2.jpg', 'la_rue_m2.png', 'la_rue_n2.jpg'], secours: 'la_rue.jpg', cx: .605, cy: .5, uni: ['lum', 'ciel', 'coul', 'ren', 'gom'],
   dep: 'Voici la photo d’origine : l’angle de la 6e Rue et de Crocker Street, en 2018. Rendez‑la irrésistible.',
   C: [
     { k: 'gom', n: 'Gommer', t: 'Les tentes disparaissent une à une, puis les panneaux. Six abris en moins, en un geste. Où sont passés ceux qui y dorment ?' },
-    { k: 'ren', n: 'Rénover', t: 'L’entrepôt devient un café avec des lofts. Tout est inventé pour le cours. C’est pourtant ainsi qu’un promoteur dessine un projet.' },
+    { k: 'ren', n: 'Rénover', t: 'L’entrepôt devient un café avec des lofts. Rien n’existe : une intelligence artificielle a tout inventé, à partir de quelques phrases. On dirait pourtant une vraie photo.' },
     { k: 'lum', n: 'Lumière', t: 'Une lumière dorée rend désirable n’importe quel lieu. Le quartier, lui, n’a pas changé.' },
     { k: 'ciel', n: 'Ciel', t: 'Un ciel de fin de journée, ajouté à l’ordinateur. Il fait oublier la rue.' },
     { k: 'coul', n: 'Couleurs', t: 'Des couleurs plus vives attirent l’œil et effacent l’usure des murs.' },
@@ -23,8 +23,8 @@ const PH = [{ /* Skid Row */
   hors: `<p class="vgr"><b>2 100</b> personnes environ dorment dehors chaque nuit à Skid Row, selon des chercheurs qui les ont comptées en 2025.</p><div class="vduo"><p>De l’autre côté d’Alameda Street, à 700 mètres d’ici :</p><div style="--c:#ff9a6a;--l:6%"><span>Skid Row</span><i></i><b>7 000 à 14 000 $</b></div><div style="--c:#5fe3d6;--l:100%"><span>Arts District</span><i></i><b>111 000 à 162 000 $</b></div><p class="vnote">Revenu médian d’un ménage par an, selon le secteur (recensement, 2020‑2024).</p></div><p class="q">Si les tentes quittent la photo, ont‑elles quitté la ville ?</p><p class="vnote">Une personne allongée près des tentes a été masquée, par respect. Photo : Russ Allison Loar, <a href="https://commons.wikimedia.org/wiki/File:Tenting_in_Los_Angeles_Skid_Row.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY‑SA 4.0, modifiée pour le cours sous la même licence.</p>`, legende: 'Environ 2 100 personnes dorment dehors à Skid Row (2025)',
   frag: `vec4 k=texture2D(m,p);vec3 O=texture2D(b,p).rgb,g0=texture2D(g,p).rgb,n0=texture2D(c,p).rgb;float vif=smoothstep(0.,.12,max(gom,ren));vec3 a=mix(O,g0,vif);a=mix(a,n0,mix(smoothstep(0.,.65,ren),smoothstep(.4,1.,ren),k.b));
 float o=k.g*255.,i=o<20.?-1.:o<58.?0.:o<93.?1.:o<128.?2.:o<163.?3.:o<193.?4.:o<220.?5.:6.;if(i>-.5)a=mix(O,a,smoothstep(i/7.,(i+1.)/7.,gom));
-float s=smoothstep(.3,.8,k.r);vec3 S=mix(vec3(.36,.52,.90),vec3(1.,.70,.42),smoothstep(-.02,.17,u.y+u.x*.22));vec3 q=mix(a,S,s*ciel);q=mix(q,q*vec3(1.05,.95,.90),ciel*(1.-s)*.6);
-q*=mix(vec3(1.),vec3(1.13,1.01,.88),lum);float d=length((u-vec2(.98,.10))*vec2(1.3,1.));q+=vec3(1.,.58,.22)*exp(-d*2.6)*lum*.32*(1.-q);q=min(q,1.);q=mix(q,q*q*(3.-2.*q),lum*.15);q=mix(q,vec3(L(q)),lum*.12);` },
+float s=smoothstep(.3,.8,k.r);vec3 S=mix(vec3(.40,.57,.82),vec3(.99,.83,.66),smoothstep(-.04,.20,u.y+u.x*.24))*(1.+.10*(L(a)-.38));vec3 q=mix(a,S,s*ciel);q=mix(q,q*vec3(1.04,.98,.93),ciel*(1.-s)*.5);
+q*=mix(vec3(1.),vec3(1.10,1.03,.94),lum);float d=length((u-vec2(.98,.10))*vec2(1.3,1.));q+=vec3(1.,.72,.42)*exp(-d*2.6)*lum*.24*(1.-q);q=min(q,1.);q=mix(q,q*q*(3.-2.*q),lum*.15);q=mix(q,vec3(L(q)),lum*.12+coul*.26);` },
 { /* Echo Park */
   nom: 'Echo Park', alt: 'Le lac d’Echo Park, avec les tours du centre de Los Angeles au loin', tex: ['la_lac.jpg', 'la_lac_g.jpg', 'la_masque.jpg', 'la_ciel.jpg'], secours: 'la_lac.jpg', cx: .5, cy: .55, uni: ['lum', 'ciel', 'coul', 'tour', 'gom'], dep: 'Voici la photo d’origine : un jour gris au bord du lac d’Echo Park. Rendez‑la irrésistible.',
   C: [
@@ -66,7 +66,7 @@ float l=L(q),sa=max(q.r,max(q.g,q.b))-min(q.r,min(q.g,q.b));q=mix(vec3(l),q,1.+c
 const cote = () => 1 - .44 * v.cad, boite = () => { const h = cote() * H, w = h, x = Math.max(0, Math.min(W - w, cx * W - w / 2)), y = Math.max(0, Math.min(H - h, cy * H - h / 2)); return [x, y, w, h] };
 function dessine() {
   if (!P.U) return; gl = P.gl; U = P.U; const brut = orig || etape > 0; for (const k in U) gl.uniform1f(U[k], brut ? 0 : v[k] || 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  $('vfx').hidden = brut || exa() < 1; const [x, y, w, h] = boite(), t = $('vtel'), g = t.getContext('2d'); g.drawImage(P.cv, x, y, w, h, 0, 0, t.width, t.height); const m = $('vcad').style; m.left = x / W * 100 + '%'; m.top = y / H * 100 + '%'; m.width = w / W * 100 + '%'; m.height = h / H * 100 + '%'
+  $('vfx').textContent = ph ? 'Image retouchée pour le cours' : 'Image retouchée par IA, pour le cours'; $('vfx').hidden = brut || exa() < 1; const [x, y, w, h] = boite(), t = $('vtel'), g = t.getContext('2d'); g.drawImage(P.cv, x, y, w, h, 0, 0, t.width, t.height); const m = $('vcad').style; m.left = x / W * 100 + '%'; m.top = y / H * 100 + '%'; m.width = w / W * 100 + '%'; m.height = h / H * 100 + '%'
 }
 const exa = () => P.C.reduce((s, c) => s + v[c.k], 0) / P.C.length * 100;
 function textes() {

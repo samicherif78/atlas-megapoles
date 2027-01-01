@@ -211,3 +211,4 @@ body.p4{--etq:#2b1b12e6;--encre:#2b1b12;--nuitf:#2b1b13;--bleu:#0b6e69}
 body.p4 #etapes a,body.p4 #sous a{color:#f3e6d6}body.p4 #etapes a[aria-current]{color:#2b1b12}body.p4 .go{color:#2b1b12}
 .acte{display:flex;flex:none;align-items:center;gap:2px;background:#ffffff14;border-radius:8px;padding:0 3px 0 0}.acte>b{font:800 clamp(15px,.9vw,19px)/1 var(--titre);color:var(--jaune);padding:0 8px 0 12px;white-space:nowrap}
 body.p4 #gleg i{box-shadow:0 0 0 1.5px #ffffff59}
+#traquer.fini .vfaux{display:none}@media(min-width:1600px){#traquer.fini aside{gap:7px}#traquer.fini #tliste{gap:3px}#traquer.fini #tliste li{padding-top:4px;padding-bottom:4px}}
